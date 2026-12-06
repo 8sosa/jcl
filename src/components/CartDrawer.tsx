@@ -4,10 +4,30 @@ import Image from "next/image";
 import { X, Plus, Minus, ShoppingBag, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
-import { formatPrice } from "@/lib/data";
+import { formatPrice, WHATSAPP_ORDER_NUMBER } from "@/lib/data";
 
 export default function CartDrawer() {
   const { items, cartOpen, setCartOpen, removeItem, updateQuantity, total, currency } = useCart();
+
+  // Orders are placed over WhatsApp: build a pre-filled message from the bag (always in NGN, the charged currency).
+  const orderMessage = [
+    "Hello John Collins, I'd like to place an order:",
+    "",
+    ...items.flatMap((item, i) => [
+      `${i + 1}. ${item.name}`,
+      `   Size: ${item.size} · Colour: ${item.colorway} · Qty: ${item.quantity}`,
+      `   ${formatPrice(item.price * item.quantity, "NGN")}`,
+      "",
+    ]),
+    `Subtotal: ${formatPrice(total, "NGN")}`,
+    "",
+    "Name: ",
+    "Delivery address: ",
+    "Monogram (optional): ",
+    "",
+    "Please confirm availability and payment details. Thank you!",
+  ].join("\n");
+  const whatsappHref = `https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${encodeURIComponent(orderMessage)}`;
 
   return (
     <>
@@ -236,18 +256,24 @@ export default function CartDrawer() {
 
             {/* Checkout button */}
             <div style={{ padding: "1.25rem 1.75rem 1.75rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              <button
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
-                  backgroundColor: "#C1623F", color: "#F5F0E8",
+                  backgroundColor: "#C1623F", color: "#F5F0E8", textDecoration: "none", boxSizing: "border-box",
                   fontFamily: "var(--font-inter)", fontSize: "0.68rem", letterSpacing: "0.2em", textTransform: "uppercase",
                   padding: "1.1rem", border: "none", cursor: "pointer", transition: "opacity 0.2s",
                 }}
                 onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
                 onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
               >
-                Proceed to Checkout <ArrowRight size={13} />
-              </button>
+                Checkout on WhatsApp <ArrowRight size={13} />
+              </a>
+              <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.58rem", color: "rgba(245,240,232,0.4)", textAlign: "center", letterSpacing: "0.04em", margin: 0 }}>
+                Your order opens in WhatsApp — we&apos;ll confirm availability and payment.
+              </p>
               <button
                 onClick={() => setCartOpen(false)}
                 style={{

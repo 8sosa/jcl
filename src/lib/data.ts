@@ -259,6 +259,9 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+/** WhatsApp number orders are sent to, in international format without "+" (0708 888 4999). */
+export const WHATSAPP_ORDER_NUMBER = "2347088884999";
+
 export const formatPrice = (price: number, currency: string = "NGN"): string => {
   if (currency === "NGN") {
     return `₦${price.toLocaleString()}`;
