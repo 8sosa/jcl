@@ -61,6 +61,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
       colorway: selectedColor,
       price,
       bgClass: product.bgClass,
+      image: product.images?.[0],
     });
   };
 

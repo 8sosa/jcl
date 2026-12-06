@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { COLLECTIONS, PRODUCTS, formatPrice } from "@/lib/data";
@@ -53,7 +54,7 @@ export default function CollectionsPage() {
           transition={{ duration: 0.6, delay: 0.25 }}
           style={{ fontFamily: "var(--font-inter)", fontSize: "0.875rem", color: "#6B5B4E", lineHeight: 1.7, maxWidth: "500px" }}
         >
-          From 400-thread-count Egyptian cotton to Grade 6A Mulberry silk — every John Collins collection is built to be experienced, not merely seen.
+          From cool, silky Tencel to embroidered cotton and romantic ruffled florals — every John Collins collection is built to be experienced, not merely seen.
         </motion.p>
       </div>
 
@@ -69,11 +70,13 @@ export default function CollectionsPage() {
                     <div
                       className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
                       style={{ background: "inherit" }}
-                    />
+                    >
+                      {col.image && <Image src={col.image} alt={col.name} fill sizes="(min-width: 768px) 20vw, 40vw" style={{ objectFit: "cover" }} />}
+                    </div>
                     {/* Tier label */}
                     <div
                       className="absolute top-4 left-4"
-                      style={{ fontFamily: "var(--font-inter)", fontSize: "0.5rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(26,26,46,0.6)", backgroundColor: "rgba(245,240,232,0.85)", padding: "3px 8px" }}
+                      style={{ zIndex: 2, fontFamily: "var(--font-inter)", fontSize: "0.5rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(26,26,46,0.6)", backgroundColor: "rgba(245,240,232,0.85)", padding: "3px 8px" }}
                     >
                       {col.tier}
                     </div>
@@ -163,10 +166,10 @@ export default function CollectionsPage() {
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                { material: "Egyptian Cotton", origin: "Nile Delta, Egypt", collections: "Lagos · Abuja" },
-                { material: "Belgian Flax Linen", origin: "Flemish Fields, Belgium", collections: "Ile Collection" },
-                { material: "Mulberry Silk", origin: "Grade 6A, Asia", collections: "Aso Collection" },
-                { material: "Supima Cotton", origin: "California, USA", collections: "Aso Collection" },
+                { material: "Tencel Lyocell", origin: "Cool, silky, breathable", collections: "Mayfair Collection" },
+                { material: "Embroidered Cotton", origin: "Smooth, soft, refined", collections: "Harrods Collection" },
+                { material: "Berry Print & Ruffle", origin: "Satin-trimmed, plush accents", collections: "Rosalie Collection" },
+                { material: "Ditsy Floral & Ruffle", origin: "White ruffle, plush accents", collections: "Meadow Bloom Collection" },
               ].map((m) => (
                 <div key={m.material} className="text-center" style={{ padding: "1.5rem", border: "1px solid rgba(245,240,232,0.1)" }}>
                   <div style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.1rem", fontWeight: 500, color: "#F5F0E8", marginBottom: "0.5rem" }}>{m.material}</div>

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useInView, type UseInViewOptions, type Variants } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { COLLECTIONS, formatPrice } from "@/lib/data";
@@ -189,7 +190,8 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2" style={{ gap: "clamp(3rem, 6vw, 7rem)", alignItems: "center" }}>
             <Reveal variants={slideLeft}>
               <div style={{ position: "relative" }}>
-                <div className="bg-aso" style={{ aspectRatio: "4/5", maxWidth: "500px", position: "relative" }}>
+                <div className="bg-mayfair" style={{ aspectRatio: "4/5", maxWidth: "500px", position: "relative" }}>
+                  <Image src="/products/mayfair-tencel/mayfair-2.jpg" alt="The Mayfair Collection" fill sizes="(min-width: 1024px) 500px, 100vw" style={{ objectFit: "cover" }} />
                   <div style={{ position: "absolute", top: "-18px", left: "-18px", width: "90px", height: "90px", borderTop: "1px solid rgba(201,169,110,0.6)", borderLeft: "1px solid rgba(201,169,110,0.6)" }} />
                   <div style={{ position: "absolute", bottom: "-18px", right: "-18px", width: "90px", height: "90px", borderBottom: "1px solid rgba(201,169,110,0.6)", borderRight: "1px solid rgba(201,169,110,0.6)" }} />
                   <div className="absolute bottom-0 left-0 right-0" style={{ padding: "2.5rem", background: "linear-gradient(0deg, rgba(26,26,46,0.9) 0%, transparent 100%)" }}>
@@ -320,13 +322,15 @@ export default function HomePage() {
             <Reveal variants={slideRight}>
               <div className="grid grid-cols-2" style={{ gap: "clamp(0.5rem, 1.5vw, 1rem)" }}>
                 {[
-                  { label: "Wedding", bg: "bg-aso", price: "From ₦280,000" },
-                  { label: "Housewarming", bg: "bg-abuja", price: "From ₦120,000" },
-                  { label: "Corporate", bg: "bg-ile", price: "From ₦150,000" },
-                  { label: "Sallah / Christmas", bg: "bg-lagos", price: "From ₦85,000" },
+                  { label: "Wedding", bg: "bg-harrods", image: "/products/harrods-cotton/harrods-2.jpg", price: "From ₦347,760" },
+                  { label: "Housewarming", bg: "bg-rosalie", image: "/products/rosalie-ruffle/rosalie-1.jpg", price: "From ₦347,760" },
+                  { label: "Corporate", bg: "bg-mayfair", image: "/products/mayfair-tencel/mayfair-3.jpg", price: "From ₦347,760" },
+                  { label: "Sallah / Christmas", bg: "bg-rosalie", image: "/products/rosalie-ruffle/rosalie-4.jpg", price: "From ₦347,760" },
                 ].map((g) => (
                   <motion.div key={g.label} whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }} style={{ position: "relative", overflow: "hidden", cursor: "pointer" }}>
-                    <div className={`${g.bg}`} style={{ aspectRatio: "1/1" }} />
+                    <div className={`${g.bg} relative`} style={{ aspectRatio: "1/1" }}>
+                      <Image src={g.image} alt={g.label} fill sizes="(min-width: 1024px) 25vw, 50vw" style={{ objectFit: "cover" }} />
+                    </div>
                     <div className="absolute inset-0 flex flex-col justify-end" style={{ padding: "clamp(0.75rem, 2vw, 1.25rem)", background: "linear-gradient(0deg, rgba(26,26,46,0.85) 0%, transparent 55%)" }}>
                       <p style={{ fontFamily: "var(--font-cormorant)", fontSize: "clamp(0.9rem, 1.5vw, 1.1rem)", fontWeight: 500, color: "#F5F0E8", lineHeight: 1.2 }}>{g.label}</p>
                       <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.58rem", color: "#C9A96E", marginTop: "3px" }}>{g.price}</p>
@@ -391,7 +395,9 @@ function CollectionCard({ col, currency }: { col: (typeof COLLECTIONS)[number]; 
         <div
           className={`${col.bgClass} absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105`}
           style={{ transformOrigin: "center" }}
-        />
+        >
+          {col.image && <Image src={col.image} alt={col.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" style={{ objectFit: "cover" }} />}
+        </div>
         {/* Fabric texture */}
         <div style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", backgroundImage: "repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,0.025) 3px, rgba(255,255,255,0.025) 6px)" }} />
         {/* Tier badge */}

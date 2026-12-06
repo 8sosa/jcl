@@ -2,6 +2,7 @@
 
 import { use, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
@@ -47,11 +48,12 @@ export default function CollectionPage({ params }: { params: Promise<{ slug: str
           {/* Visual */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
             <div className={`relative ${collection.bgClass}`} style={{ aspectRatio: "4/5" }}>
+              {collection.image && <Image src={collection.image} alt={collection.name} fill priority sizes="(min-width: 1024px) 50vw, 100vw" style={{ objectFit: "cover" }} />}
               {/* Corner decorations */}
-              <div style={{ position: "absolute", top: "-12px", right: "-12px", width: "60px", height: "60px", borderTop: "1px solid #C9A96E", borderRight: "1px solid #C9A96E" }} />
-              <div style={{ position: "absolute", bottom: "-12px", left: "-12px", width: "60px", height: "60px", borderBottom: "1px solid #C9A96E", borderLeft: "1px solid #C9A96E" }} />
+              <div style={{ zIndex: 2, position: "absolute", top: "-12px", right: "-12px", width: "60px", height: "60px", borderTop: "1px solid #C9A96E", borderRight: "1px solid #C9A96E" }} />
+              <div style={{ zIndex: 2, position: "absolute", bottom: "-12px", left: "-12px", width: "60px", height: "60px", borderBottom: "1px solid #C9A96E", borderLeft: "1px solid #C9A96E" }} />
               {/* Tier badge */}
-              <div className="absolute top-5 left-5" style={{ fontFamily: "var(--font-inter)", fontSize: "0.55rem", letterSpacing: "0.2em", textTransform: "uppercase", backgroundColor: "rgba(245,240,232,0.9)", color: "rgba(26,26,46,0.7)", padding: "4px 10px" }}>
+              <div className="absolute top-5 left-5" style={{ zIndex: 2, fontFamily: "var(--font-inter)", fontSize: "0.55rem", letterSpacing: "0.2em", textTransform: "uppercase", backgroundColor: "rgba(245,240,232,0.9)", color: "rgba(26,26,46,0.7)", padding: "4px 10px" }}>
                 {collection.tier}
               </div>
             </div>
@@ -166,6 +168,7 @@ export default function CollectionPage({ params }: { params: Promise<{ slug: str
               <FadeIn key={col.id} delay={i * 0.08}>
                 <Link href={`/collections/${col.slug}`} className="group block" style={{ textDecoration: "none" }}>
                   <div className={`relative overflow-hidden ${col.bgClass}`} style={{ aspectRatio: "3/2" }}>
+                    {col.image && <Image src={col.image} alt={col.name} fill sizes="(min-width: 640px) 33vw, 100vw" style={{ objectFit: "cover" }} />}
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4" style={{ background: "linear-gradient(0deg, rgba(26,26,46,0.7) 0%, transparent 60%)" }}>
                       <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "#F5F0E8" }}>Explore →</span>
                     </div>

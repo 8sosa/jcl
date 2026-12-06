@@ -2,20 +2,24 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, Menu, X, ChevronDown } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { CURRENCIES, type Currency } from "@/lib/data";
+import { COLLECTIONS, CURRENCIES, formatPrice, type Currency } from "@/lib/data";
 
 const NAV_LINKS = [
   {
     label: "Collections",
     href: "/collections",
     sub: [
-      { label: "The Lagos Collection", href: "/collections/lagos", desc: "Entry Luxury · From ₦85,000", bg: "#e8e3dc" },
-      { label: "The Abuja Collection", href: "/collections/abuja", desc: "Premium · From ₦120,000", bg: "#c8ccd2" },
-      { label: "The Ile Collection", href: "/collections/ile", desc: "Artisan · From ₦150,000", bg: "#b09068" },
-      { label: "The Aso Collection", href: "/collections/aso", desc: "Pinnacle · From ₦280,000", bg: "#c9a96e" },
+      ...COLLECTIONS.map((c) => ({
+        label: c.name,
+        href: `/collections/${c.slug}`,
+        desc: `${c.subtitle} · From ${formatPrice(c.fromPrice)}`,
+        bg: c.accentColor,
+        image: c.image,
+      })),
     ],
   },
   { label: "Our Story", href: "/about" },
@@ -326,7 +330,9 @@ export default function Navbar() {
                                 className="group"
                                 style={{ display: "flex", alignItems: "center", gap: "1rem", padding: "0.85rem 0", borderBottom: "1px solid rgba(26,26,46,0.06)", textDecoration: "none" }}
                               >
-                                <div style={{ width: "34px", height: "34px", flexShrink: 0, backgroundColor: sub.bg }} />
+                                <div style={{ width: "34px", height: "34px", flexShrink: 0, backgroundColor: sub.bg, position: "relative", overflow: "hidden" }}>
+                                  {sub.image && <Image src={sub.image} alt="" fill sizes="34px" style={{ objectFit: "cover" }} />}
+                                </div>
                                 <div>
                                   <div style={{ fontFamily: "var(--font-cormorant)", fontSize: "1rem", fontWeight: 500, color: "#1A1A2E", lineHeight: 1.2, transition: "color 0.18s" }} className="group-hover:text-terracotta">
                                     {sub.label}
@@ -451,7 +457,9 @@ export default function Navbar() {
                                   onClick={() => setMobileOpen(false)}
                                   style={{ display: "flex", alignItems: "center", gap: "0.85rem", padding: "0.7rem 0 0.7rem 0.25rem", textDecoration: "none" }}
                                 >
-                                  <div style={{ width: "22px", height: "22px", flexShrink: 0, backgroundColor: sub.bg }} />
+                                  <div style={{ width: "22px", height: "22px", flexShrink: 0, backgroundColor: sub.bg, position: "relative", overflow: "hidden" }}>
+                                    {sub.image && <Image src={sub.image} alt="" fill sizes="22px" style={{ objectFit: "cover" }} />}
+                                  </div>
                                   <div>
                                     <div style={{ fontFamily: "var(--font-cormorant)", fontSize: "1rem", fontWeight: 500, color: "#1A1A2E", lineHeight: 1.2 }}>{sub.label}</div>
                                     <div style={{ fontFamily: "var(--font-inter)", fontSize: "0.58rem", color: "#9B8E82", marginTop: "1px" }}>{sub.desc}</div>

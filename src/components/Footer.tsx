@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { COLLECTIONS } from "@/lib/data";
 
 const CONTAINER = {
   maxWidth: "1180px",
@@ -10,10 +11,7 @@ const CONTAINER = {
 
 const FOOTER_LINKS = {
   Collections: [
-    { label: "The Lagos Collection", href: "/collections/lagos" },
-    { label: "The Abuja Collection", href: "/collections/abuja" },
-    { label: "The Ile Collection", href: "/collections/ile" },
-    { label: "The Aso Collection", href: "/collections/aso" },
+    ...COLLECTIONS.map((c) => ({ label: c.name, href: `/collections/${c.slug}` })),
     { label: "Gift Sets", href: "/gifting" },
   ],
   "Customer Care": [

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -154,26 +155,30 @@ export default function AboutPage() {
                 title: "Design",
                 body: "Every collection begins in our Lagos studio. Informed by Nigeria's extraordinary palette of colour, culture, and texture — from harmattan dust to Eko Atlantic at dusk.",
                 bg: "bg-terracotta",
+                image: "/products/rosalie-ruffle/rosalie-3.jpg",
               },
               {
                 step: "02",
                 place: "Egypt · Belgium",
                 title: "Sourcing",
                 body: "Long-staple cotton from the Nile Delta. Belgian flax linen from Flemish fields. Grade 6A Mulberry silk. Each material selected for its exceptional hand-feel and longevity.",
-                bg: "bg-abuja",
+                bg: "bg-harrods",
+                image: "/products/harrods-cotton/harrods-4.jpg",
               },
               {
                 step: "03",
                 place: "Portugal · Italy",
                 title: "Craftsmanship",
                 body: "Finished in OEKO-TEX certified mills in Portugal and Italy. Every product undergoes rigorous quality control before it earns the John Collins name.",
-                bg: "bg-aso",
+                bg: "bg-mayfair",
+                image: "/products/mayfair-tencel/mayfair-4.jpg",
               },
             ].map((s, i) => (
               <FadeIn key={s.step} delay={i * 0.1}>
                 <div style={{ border: "1px solid rgba(26,26,46,0.1)", overflow: "hidden" }}>
-                  <div className={s.bg} style={{ height: "200px", position: "relative" }}>
-                    <div style={{ position: "absolute", bottom: "1rem", left: "1rem", fontFamily: "var(--font-cormorant)", fontSize: "4rem", fontWeight: 300, color: "rgba(245,240,232,0.3)", lineHeight: 1 }}>
+                  <div className={s.bg} style={{ height: "200px", position: "relative", overflow: "hidden" }}>
+                    <Image src={s.image} alt={s.title} fill sizes="(min-width: 768px) 33vw, 100vw" style={{ objectFit: "cover" }} />
+                    <div style={{ zIndex: 1, position: "absolute", bottom: "1rem", left: "1rem", fontFamily: "var(--font-cormorant)", fontSize: "4rem", fontWeight: 300, color: "rgba(245,240,232,0.7)", lineHeight: 1 }}>
                       {s.step}
                     </div>
                   </div>
@@ -212,19 +217,19 @@ export default function AboutPage() {
                 quote: "The quality is immediately apparent. I've stayed at The Lanesborough in London, The Aman in Tokyo. John Collins holds its own against both. That's not marketing — that's fact.",
                 name: "Chisom A.",
                 detail: "Senior Partner · Victoria Island, Lagos",
-                collection: "The Aso Collection",
+                collection: "The Mayfair Collection",
               },
               {
                 quote: "I sent a Complete Bed Set to my parents in Abuja for their housewarming. My mother called me three times to say thank you. She said it was the best gift anyone had ever given her.",
                 name: "Emeka O.",
                 detail: "Investment Banker · Canary Wharf, London",
-                collection: "The Abuja Collection",
+                collection: "The Harrods Collection",
               },
               {
-                quote: "Finally a brand that doesn't ask me to choose between Nigerian and world-class. The silk is extraordinary. My guests always ask about it. Every time.",
+                quote: "Finally a brand that doesn't ask me to choose between Nigerian and world-class. The quality is extraordinary. My guests always ask about it. Every time.",
                 name: "Adaeze N.",
                 detail: "Director · Maitama, Abuja",
-                collection: "The Aso Collection",
+                collection: "The Rosalie Collection",
               },
             ].map((t, i) => (
               <FadeIn key={t.name} delay={i * 0.1}>

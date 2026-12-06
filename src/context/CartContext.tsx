@@ -14,6 +14,7 @@ export type CartItem = {
   price: number;
   quantity: number;
   bgClass: string;
+  image?: string;
 };
 
 type CartContextType = {

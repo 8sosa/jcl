@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { X, Plus, Minus, ShoppingBag, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
@@ -120,8 +121,10 @@ export default function CartDrawer() {
                   <div style={{ position: "relative" }}>
                     <div
                       className={item.bgClass}
-                      style={{ width: "80px", height: "96px" }}
-                    />
+                      style={{ width: "80px", height: "96px", position: "relative", overflow: "hidden" }}
+                    >
+                      {item.image && <Image src={item.image} alt={item.name} fill sizes="80px" style={{ objectFit: "cover" }} />}
+                    </div>
                     {/* Corner accents */}
                     <div style={{ position: "absolute", top: 0, left: 0, width: "10px", height: "10px", borderTop: "1px solid #C9A96E", borderLeft: "1px solid #C9A96E" }} />
                     <div style={{ position: "absolute", bottom: 0, right: 0, width: "10px", height: "10px", borderBottom: "1px solid #C9A96E", borderRight: "1px solid #C9A96E" }} />

@@ -32,10 +32,10 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 const OCCASIONS = [
-  { label: "Weddings", description: "The most personal luxury gift for the couple who has everything. Presented in our signature ribbon-tied box with a handwritten card.", budget: "From ₦85,000", bg: "bg-aso" },
-  { label: "Housewarmings", description: "The gift that transforms a house into a home. Nothing says you care about someone's comfort like the finest bedding on the continent.", budget: "From ₦85,000", bg: "bg-lagos" },
-  { label: "Sallah & Christmas", description: "Our most commercially significant gifting season. Pre-order to guarantee delivery in Nigeria's peak gifting weeks.", budget: "From ₦85,000", bg: "bg-ile" },
-  { label: "Corporate Hospitality", description: "Custom monogramming, co-branded packaging, and bulk pricing from 20% below retail for orders of 10+.", budget: "Bulk pricing available", bg: "bg-abuja" },
+  { label: "Weddings", description: "The most personal luxury gift for the couple who has everything. Presented in our signature ribbon-tied box with a handwritten card.", budget: "From ₦347,760", bg: "bg-harrods", image: "/products/harrods-cotton/harrods-2.jpg" },
+  { label: "Housewarmings", description: "The gift that transforms a house into a home. Nothing says you care about someone's comfort like the finest bedding on the continent.", budget: "From ₦347,760", bg: "bg-rosalie", image: "/products/rosalie-ruffle/rosalie-1.jpg" },
+  { label: "Sallah & Christmas", description: "Our most commercially significant gifting season. Pre-order to guarantee delivery in Nigeria's peak gifting weeks.", budget: "From ₦347,760", bg: "bg-rosalie", image: "/products/rosalie-ruffle/rosalie-4.jpg" },
+  { label: "Corporate Hospitality", description: "Custom monogramming, co-branded packaging, and bulk pricing from 20% below retail for orders of 10+.", budget: "Bulk pricing available", bg: "bg-mayfair", image: "/products/mayfair-tencel/mayfair-3.jpg" },
 ];
 
 export default function GiftingPage() {
@@ -110,7 +110,8 @@ export default function GiftingPage() {
                   className="group"
                   style={{ border: "1px solid rgba(26,26,46,0.1)", overflow: "hidden", height: "100%" }}
                 >
-                  <div className={`${occ.bg} relative`} style={{ height: "200px" }}>
+                  <div className={`${occ.bg} relative overflow-hidden`} style={{ height: "200px" }}>
+                    <Image src={occ.image} alt={occ.label} fill sizes="(min-width: 1024px) 25vw, 50vw" style={{ objectFit: "cover" }} />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "rgba(26,26,46,0.25)" }} />
                   </div>
                   <div style={{ padding: "clamp(1.5rem, 3vw, 2rem)" }}>
