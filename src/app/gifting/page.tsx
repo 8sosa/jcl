@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { PRODUCTS, formatPrice } from "@/lib/data";
@@ -148,6 +149,9 @@ export default function GiftingPage() {
               <FadeIn key={p.id} delay={i * 0.08}>
                 <Link href={`/products/${p.slug}`} className="group block" style={{ textDecoration: "none" }}>
                   <div className={`relative overflow-hidden ${p.bgClass}`} style={{ aspectRatio: "1/1" }}>
+                    {p.images?.[0] && (
+                      <Image src={p.images[0]} alt={p.name} fill sizes="(min-width: 1024px) 25vw, 50vw" style={{ objectFit: "cover" }} />
+                    )}
                     {p.badge && (
                       <div className="absolute top-3 left-3" style={{ fontFamily: "var(--font-inter)", fontSize: "0.55rem", letterSpacing: "0.15em", textTransform: "uppercase", backgroundColor: "#C1623F", color: "#F5F0E8", padding: "3px 8px" }}>{p.badge}</div>
                     )}

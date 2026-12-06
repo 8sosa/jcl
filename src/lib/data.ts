@@ -30,6 +30,8 @@ export type Product = {
   bgClass: string;
   badge?: string;
   features: string[];
+  /** Optional product photography, served from /public. First image is the hero. */
+  images?: string[];
 };
 
 export const COLLECTIONS: Collection[] = [
@@ -132,6 +134,121 @@ export const COLLECTIONS: Collection[] = [
 ];
 
 export const PRODUCTS: Product[] = [
+  // Mayfair Set
+  {
+    id: "mayfair-tencel-set",
+    slug: "mayfair-tencel-11-piece-set",
+    name: "Mayfair Tencel 11-Piece Set",
+    collection: "The Mayfair Set",
+    collectionSlug: "mayfair",
+    category: "Bed Set",
+    material: "Tencel Lyocell",
+    description:
+      "The complete Mayfair bed in eleven pieces. Cool, silky Tencel with a soft pearl sheen, finished with a button-tufted comforter, Oxford-edged pillowcases, an embroidered cushion and a gathered bolster. Hotel-calm, from headboard to hem.",
+    sizes: ["11-Piece Set"],
+    prices: { "11-Piece Set": 788000 },
+    colorways: ["Ice Blue"],
+    bgClass: "bg-mayfair",
+    badge: "New",
+    features: [
+      "11-piece complete bedding ensemble",
+      "Silky, breathable Tencel fabric",
+      "Button-tufted filled comforter with piped edges",
+      "Oxford-flange pillowcases",
+      "Embroidered signature cushion and gathered bolster",
+    ],
+    images: [
+      "/products/mayfair-tencel/mayfair-1.jpg",
+      "/products/mayfair-tencel/mayfair-2.jpg",
+      "/products/mayfair-tencel/mayfair-3.jpg",
+      "/products/mayfair-tencel/mayfair-4.jpg",
+      "/products/mayfair-tencel/mayfair-5.jpg",
+      "/products/mayfair-tencel/mayfair-6.jpg",
+    ],
+  },
+  // Rosalie Set
+  {
+    id: "rosalie-ruffle-wild-berry",
+    slug: "rosalie-ruffle-wild-berry",
+    name: "Rosalie Ruffle Wild Berry",
+    collection: "The Rosalie Set",
+    collectionSlug: "rosalie",
+    category: "Bed Set",
+    material: "Wild berry print with satin ruffle trim and plush accents",
+    description:
+      "Soft, romantic and quietly playful. A wild berry print in plum and dusk on a warm cream ground, edged with a satin ruffle and layered with plush, dusty-rose accents. A cosy, cottage-garden bed for slow mornings.",
+    sizes: ["Set"],
+    prices: { Set: 347767 },
+    colorways: ["Wild Berry"],
+    bgClass: "bg-rosalie",
+    badge: "New",
+    features: [
+      "Filled comforter in wild berry print",
+      "Satin ruffle trim on comforter and pillowcases",
+      "Plush dusty-rose blanket and pillow covers",
+      "Warm cream ground with plum berries",
+    ],
+    images: [
+      "/products/rosalie-ruffle/rosalie-1.jpg",
+      "/products/rosalie-ruffle/rosalie-2.jpg",
+      "/products/rosalie-ruffle/rosalie-3.jpg",
+      "/products/rosalie-ruffle/rosalie-4.jpg",
+      "/products/rosalie-ruffle/rosalie-5.jpg",
+      "/products/rosalie-ruffle/rosalie-6.jpg",
+    ],
+  },
+  // Meadow Bloom Set
+  {
+    id: "meadow-bloom-6-piece-set",
+    slug: "meadow-bloom-6-piece-set",
+    name: "The Meadow Bloom 6-Piece Set",
+    collection: "The Meadow Bloom Set",
+    collectionSlug: "meadow-bloom",
+    category: "Bed Set",
+    material: "Ditsy floral print with white ruffle trim and plush accents",
+    description:
+      "A field of tiny blossoms in latte, blush and soft grey on a warm cream ground, finished with a crisp white ruffle. Layered with plush, mocha-toned accents for a bed that feels gentle, airy and endlessly inviting.",
+    sizes: ["6-Piece Set"],
+    prices: { "6-Piece Set": 347760 },
+    colorways: ["Meadow Cream"],
+    bgClass: "bg-meadow",
+    badge: "New",
+    features: [
+      "6-piece bedding ensemble",
+      "Filled comforter in ditsy floral print",
+      "White ruffle trim on comforter and pillowcases",
+      "Plush mocha pillow covers and blanket",
+    ],
+  },
+  // Harrods Collection
+  {
+    id: "harrods-collection-cotton",
+    slug: "harrods-collection-cotton",
+    name: "Harrods Collection Cotton",
+    collection: "The Harrods Collection",
+    collectionSlug: "harrods",
+    category: "Bed Set",
+    material: "Cotton",
+    description:
+      "Understated elegance in soft dove grey. Smooth cotton with a gentle sheen, finished with sweeping tonal floral embroidery, a delicate braided-lace hem and wide Oxford borders. Calm, refined and quietly luxurious.",
+    sizes: ["Set"],
+    prices: { Set: 480960 },
+    colorways: ["Dove Grey"],
+    bgClass: "bg-harrods",
+    badge: "New",
+    features: [
+      "Smooth, soft cotton",
+      "Tonal floral embroidery on duvet cover and pillowcases",
+      "Braided lace trim along the hems",
+      "Wide Oxford-border pillowcases",
+    ],
+    images: [
+      "/products/harrods-cotton/harrods-1.jpg",
+      "/products/harrods-cotton/harrods-2.jpg",
+      "/products/harrods-cotton/harrods-3.jpg",
+      "/products/harrods-cotton/harrods-4.jpg",
+    ],
+  },
   // Lagos Collection
   {
     id: "lagos-duvet-king",

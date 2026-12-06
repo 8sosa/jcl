@@ -144,6 +144,7 @@ export default function CollectionsPage() {
                   currency={currency}
                   badge={product.badge}
                   bgClass={product.bgClass}
+                  image={product.images?.[0]}
                   aspectRatio="1/1"
                 />
               </FadeIn>

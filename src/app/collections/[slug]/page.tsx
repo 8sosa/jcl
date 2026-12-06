@@ -139,6 +139,7 @@ export default function CollectionPage({ params }: { params: Promise<{ slug: str
                   currency={currency}
                   badge={product.badge}
                   bgClass={product.bgClass}
+                  image={product.images?.[0]}
                   aspectRatio="4/3"
                 />
               </FadeIn>

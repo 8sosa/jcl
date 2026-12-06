@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { formatPrice } from "@/lib/data";
 
@@ -14,6 +15,8 @@ interface ProductCardProps {
   currency: string;
   badge?: string;
   bgClass: string;
+  /** Optional product photo; replaces the colour swatch when present */
+  image?: string;
   /** CSS aspect-ratio string, e.g. "4/3" or "1/1" */
   aspectRatio?: string;
 }
@@ -26,6 +29,7 @@ export default function ProductCard({
   currency,
   badge,
   bgClass,
+  image,
   aspectRatio = "4/3",
 }: ProductCardProps) {
   return (
@@ -38,7 +42,17 @@ export default function ProductCard({
         <div
           className={`${bgClass} absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105`}
           style={{ transformOrigin: "center" }}
-        />
+        >
+          {image && (
+            <Image
+              src={image}
+              alt={name}
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              style={{ objectFit: "cover" }}
+            />
+          )}
+        </div>
 
         {/* Subtle fabric weave overlay — gives depth to the flat color */}
         <div

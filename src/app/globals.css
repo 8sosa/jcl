@@ -112,6 +112,22 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(135deg, #e8d5a0 0%, #d4bb80 40%, #c9a96e 70%, #d8c27e 100%);
 }
 
+.bg-mayfair {
+  background: linear-gradient(135deg, #e4eaf1 0%, #d3dde8 40%, #c4d1df 70%, #dde5ee 100%);
+}
+
+.bg-rosalie {
+  background: linear-gradient(135deg, #f1e9e2 0%, #e6d4cc 40%, #d8bfb8 70%, #ece0d8 100%);
+}
+
+.bg-meadow {
+  background: linear-gradient(135deg, #f3ece3 0%, #e8dccd 40%, #dccbb8 70%, #eee4d8 100%);
+}
+
+.bg-harrods {
+  background: linear-gradient(135deg, #e6e2e4 0%, #d8d3d6 40%, #cbc5c9 70%, #e0dbde 100%);
+}
+
 /* Hero texture */
 .hero-texture {
   position: relative;

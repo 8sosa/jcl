@@ -2,6 +2,7 @@
 
 import { use, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ShoppingBag, ArrowRight } from "lucide-react";
@@ -26,6 +27,10 @@ const COLORWAY_SWATCHES: Record<string, string> = {
   "Warm White": "#F5F0E8",
   "Charcoal": "#3D3D4A",
   "Terracotta": "#C1623F",
+  "Ice Blue": "#C9D6E3",
+  "Wild Berry": "#9C4A6B",
+  "Meadow Cream": "#E8DCCB",
+  "Dove Grey": "#CFC8CC",
 };
 
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,6 +46,8 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const [selectedSize, setSelectedSize] = useState(product.sizes[product.sizes.length > 2 ? 2 : 0]);
   const [selectedColor, setSelectedColor] = useState(product.colorways[0]);
   const [openAccordion, setOpenAccordion] = useState<string | null>("details");
+  const [activeImage, setActiveImage] = useState(0);
+  const images = product.images ?? [];
 
   const price = product.prices[selectedSize] ?? Object.values(product.prices)[0];
 
@@ -149,15 +156,46 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
           {/* Image */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
             <div className="sticky top-28">
-              <div className={`relative ${product.bgClass}`} style={{ aspectRatio: "1/1" }}>
+              <div className={`relative overflow-hidden ${product.bgClass}`} style={{ aspectRatio: images.length ? "4/5" : "1/1" }}>
+                {images[activeImage] && (
+                  <Image
+                    key={images[activeImage]}
+                    src={images[activeImage]}
+                    alt={`${product.name} — view ${activeImage + 1}`}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    style={{ objectFit: "cover" }}
+                  />
+                )}
                 {product.badge && (
-                  <div className="absolute top-4 left-4" style={{ fontFamily: "var(--font-inter)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", backgroundColor: "#C1623F", color: "#F5F0E8", padding: "4px 10px" }}>
+                  <div className="absolute top-4 left-4" style={{ zIndex: 2, fontFamily: "var(--font-inter)", fontSize: "0.6rem", letterSpacing: "0.15em", textTransform: "uppercase", backgroundColor: "#C1623F", color: "#F5F0E8", padding: "4px 10px" }}>
                     {product.badge}
                   </div>
                 )}
                 {/* Corner decoration */}
                 <div style={{ position: "absolute", bottom: "1.5rem", right: "1.5rem", width: "50px", height: "50px", borderBottom: "1px solid rgba(201,169,110,0.5)", borderRight: "1px solid rgba(201,169,110,0.5)" }} />
               </div>
+              {/* Thumbnails */}
+              {images.length > 1 && (
+                <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(images.length, 6)}, 1fr)`, gap: "0.6rem", marginTop: "0.9rem" }}>
+                  {images.map((src, i) => (
+                    <button
+                      key={src}
+                      onClick={() => setActiveImage(i)}
+                      aria-label={`Show image ${i + 1}`}
+                      style={{
+                        position: "relative", aspectRatio: "4/5", overflow: "hidden", padding: 0,
+                        border: i === activeImage ? "1px solid #1A1A2E" : "1px solid rgba(26,26,46,0.12)",
+                        opacity: i === activeImage ? 1 : 0.7, cursor: "pointer", transition: "opacity 0.2s, border-color 0.2s",
+                        background: "none",
+                      }}
+                    >
+                      <Image src={src} alt="" fill sizes="100px" style={{ objectFit: "cover" }} />
+                    </button>
+                  ))}
+                </div>
+              )}
               {/* Color swatch row */}
               <div style={{ display: "flex", gap: "1rem", marginTop: "1.5rem", flexWrap: "wrap", alignItems: "center" }}>
                 {product.colorways.map((c) => {
@@ -403,6 +441,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   currency={currency}
                   badge={rp.badge}
                   bgClass={rp.bgClass}
+                  image={rp.images?.[0]}
                   aspectRatio="4/3"
                 />
               ))}
